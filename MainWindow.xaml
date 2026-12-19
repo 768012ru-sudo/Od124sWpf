@@ -1,0 +1,302 @@
+<Window x:Class="Od124sWpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="OD124S-CA-000 / Waveshare USB-CAN-A" Height="650" Width="1020"
+        MinHeight="600" MinWidth="950">
+    <Window.Resources>
+        <Style x:Key="RoundButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#F0F0F0"/>
+            <Setter Property="BorderBrush" Value="#ADADAD"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="50">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <!-- Подсветка при наведении и нажатии -->
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#E5F1FB"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#0078D7"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#CCE4F7"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TabControl>
+            <TabItem Header="Управление">
+                <Grid Background="#FFE5E5E5" Margin="0" >
+                    <!-- Определяем 2 строки для верхнего и нижнего блоков -->
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Cycle: ставим в 0-ю строку -->
+                    <GroupBox Grid.Row="0" Header="Автоцикл (Profile Position): вверх-вниз по позициям" Padding="6" Margin="8,8,8,8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="90" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="90" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="80" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Нижняя позиция:" VerticalAlignment="Center" Margin="3" />
+                            <TextBox Grid.Row="0" Grid.Column="1" x:Name="LowerTextBox" Text="0" Margin="3" />
+
+                            <TextBlock Grid.Row="0" Grid.Column="2" Text="Верхняя позиция:" VerticalAlignment="Center" Margin="3" />
+                            <TextBox Grid.Row="0" Grid.Column="3" x:Name="UpperTextBox" Text="10000" Margin="3" />
+
+                            <TextBlock Grid.Row="0" Grid.Column="4" Text="Скорость:" VerticalAlignment="Center" Margin="3" />
+                            <TextBox Grid.Row="0" Grid.Column="5" x:Name="CycleSpeedTextBox" Text="500" Margin="3" />
+
+                            <Button Grid.Row="0" Grid.Column="6" Content="Автоцикл ▲▼ (бесконечно)" Margin="3" Click="Cycle_Click" />
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="7" x:Name="RangeTextBlock"
+                           Text="Доступный диапазон: не определен" Margin="3" />
+                        </Grid>
+                    </GroupBox>
+
+                    <!-- Telemetry + controls: ставим в 1-ю строку -->
+                    <Grid Grid.Row="1" Margin="8,0,8,8">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <GroupBox Grid.Row="0" Header="Телеметрия / Концевые датчики" Padding="6">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="180" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="140" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Положение (0x6064):" Margin="3" />
+                                <TextBlock Grid.Row="0" Grid.Column="1" x:Name="PositionTextBlock" Text="—" FontWeight="Bold" Margin="3" />
+
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Ток/момент:" Margin="3" />
+                                <TextBlock Grid.Row="1" Grid.Column="1" x:Name="CurrentTextBlock" Text="—" FontWeight="Bold" Margin="3" />
+
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Statusword:" Margin="3" />
+                                <TextBlock Grid.Row="2" Grid.Column="1" x:Name="StatuswordTextBlock" Text="—" Margin="3" />
+
+                                <TextBlock Grid.Row="0" Grid.Column="2" Text="Концевик '-':" Margin="3" />
+                                <TextBlock Grid.Row="0" Grid.Column="3" x:Name="NegLimitTextBlock" Text="—" FontWeight="Bold" Margin="3" />
+
+                                <TextBlock Grid.Row="1" Grid.Column="2" Text="Концевик '+':" Margin="3" />
+                                <TextBlock Grid.Row="1" Grid.Column="3" x:Name="PosLimitTextBlock" Text="—" FontWeight="Bold" Margin="3" />
+
+                                <TextBlock Grid.Row="2" Grid.Column="2" Text="DI raw 0x60FD:" Margin="3" />
+                                <TextBlock Grid.Row="2" Grid.Column="3" x:Name="DiRawTextBlock" Text="—" Margin="3" />
+                            </Grid>
+                        </GroupBox>
+
+                        <GroupBox Grid.Row="1" Header="Управление" Padding="6" Margin="0,8,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <Button Style="{StaticResource RoundButtonStyle}" 
+                                    Width="64" Height="64" 
+                                    Margin="3" 
+                                    Click="Start_Click">
+                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <!-- Значок питания -->
+                                        <Canvas Width="14" Height="14" HorizontalAlignment="Center" Margin="0,0,0,2">
+                                            <Path Stroke="#2E7D32" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                            Data="M 4.2,2.5 A 5.5,5.5 0 1 0 9.8,2.5"/>
+                                            <Line X1="7" Y1="1" X2="7" Y2="6.5" Stroke="#2E7D32" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                                        </Canvas>
+                                        <TextBlock Text="Пуск" FontSize="11" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button Style="{StaticResource RoundButtonStyle}" 
+                                    Width="64" Height="64" 
+                                    Margin="3" 
+                                    Click="Forward_Click">
+                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <!-- Векторная стрелка вверх -->
+                                        <Polygon Points="7,1 13,9 9,9 9,14 5,14 5,9 1,9" 
+                                        Fill="#1565C0" 
+                                        HorizontalAlignment="Center" 
+                                        Margin="0,0,0,2"/>
+                                        <TextBlock Text="Вверх" FontSize="11" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button Style="{StaticResource RoundButtonStyle}" 
+                                    Width="64" Height="64" 
+                                    Margin="3" 
+                                    Click="Backward_Click">
+                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <!-- Векторная стрелка вниз -->
+                                        <Polygon Points="5,1 9,1 9,6 13,6 7,14 1,6 5,6" 
+                                        Fill="#1565C0" 
+                                        HorizontalAlignment="Center" 
+                                        Margin="0,0,0,2"/>
+                                        <TextBlock Text="Вниз" FontSize="11" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button Style="{StaticResource RoundButtonStyle}" 
+                                    Width="64" Height="64" 
+                                    Margin="3" 
+                                    Click="Stop_Click">
+                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <!-- Векторный значок Стоп (красный квадрат) -->
+                                        <Rectangle Width="12" Height="12" 
+                                        Fill="#C62828" 
+                                        RadiusX="1.5" RadiusY="1.5"
+                                        HorizontalAlignment="Center" 
+                                        Margin="0,1,0,3"/>
+                                        <TextBlock Text="Стоп" FontSize="11" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+
+                            </StackPanel>
+                        </GroupBox>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Установки">
+                <Grid Background="#FFE5E5E5">
+                    <!-- Определяем 2 строки для блоков Подключения и Калибровки -->
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Connection -->
+                    <GroupBox Grid.Row="0" Header="Подключение" Padding="6" Margin="8,8,8,8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="90" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="80" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="60" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="80" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="COM-порт:" VerticalAlignment="Center" Margin="3" />
+                            <ComboBox Grid.Row="0" Grid.Column="1" x:Name="PortComboBox" Margin="3" IsEditable="True" DropDownOpened="PortComboBox_DropDownOpened" />
+
+                            <TextBlock Grid.Row="0" Grid.Column="2" Text="CAN baud:" VerticalAlignment="Center" Margin="3" />
+                            <ComboBox Grid.Row="0" Grid.Column="3" x:Name="CanBaudComboBox" Margin="3" SelectedIndex="2">
+                                <ComboBoxItem Content="1M" />
+                                <ComboBoxItem Content="800k" />
+                                <ComboBoxItem Content="500k" />
+                                <ComboBoxItem Content="400k" />
+                                <ComboBoxItem Content="250k" />
+                                <ComboBoxItem Content="200k" />
+                                <ComboBoxItem Content="125k" />
+                                <ComboBoxItem Content="100k" />
+                                <ComboBoxItem Content="50k" />
+                                <ComboBoxItem Content="20k" />
+                                <ComboBoxItem Content="10k" />
+                                <ComboBoxItem Content="5k" />
+                            </ComboBox>
+
+                            <TextBlock Grid.Row="0" Grid.Column="4" Text="Node ID:" VerticalAlignment="Center" Margin="3" />
+                            <TextBox Grid.Row="0" Grid.Column="5" x:Name="NodeIdTextBox" Text="1" Margin="3" />
+
+                            <TextBlock Grid.Row="0" Grid.Column="6" Text="Скорость:" VerticalAlignment="Center" Margin="3" />
+                            <TextBox Grid.Row="0" Grid.Column="7" x:Name="SpeedTextBox" Text="500" Margin="3" />
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Лог (JSONL):" VerticalAlignment="Center" Margin="3" />
+                            <TextBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" x:Name="LogPathTextBox" Text="od124s_log.jsonl" Margin="3" />
+
+                            <TextBlock Grid.Row="1" Grid.Column="4" Text="Интервал, с:" VerticalAlignment="Center" Margin="3" />
+                            <TextBox Grid.Row="1" Grid.Column="5" x:Name="LogIntervalTextBox" Text="0.5" Margin="3" />
+
+                            <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="9" Orientation="Horizontal" Margin="3">
+                                <Button x:Name="ConnectButton" Content="Подключить" Width="110" Margin="3" Click="Connect_Click" />
+                                <Button Content="Отключить" Width="100" Margin="3" Click="Disconnect_Click" />
+                                <Button Content="Проверить концевики" Width="150" Margin="3" Click="CheckLimits_Click" />
+                            </StackPanel>
+                        </Grid>
+                    </GroupBox>
+
+                    <!-- Calibration -->
+                    <GroupBox Grid.Row="1" Header="Определение положения концевых датчиков / диапазона" Padding="6" Margin="8,0,8,8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="80" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="70" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="70" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Скорость поиска:" VerticalAlignment="Center" Margin="3" />
+                            <TextBox Grid.Row="0" Grid.Column="1" x:Name="HomingSpeedTextBox" Text="200" Margin="3" />
+
+                            <TextBlock Grid.Row="0" Grid.Column="2" Text="Таймаут, с:" VerticalAlignment="Center" Margin="3" />
+                            <TextBox Grid.Row="0" Grid.Column="3" x:Name="HomingTimeoutTextBox" Text="60" Margin="3" />
+
+                            <TextBlock Grid.Row="0" Grid.Column="4" Text="Отступ," VerticalAlignment="Center" Margin="3" />
+                            <TextBox Grid.Row="0" Grid.Column="5" x:Name="MarginTextBox" Text="0" Margin="3" />
+
+                            <Button Grid.Row="0" Grid.Column="6" Content="Определить диапазон (вверх→вниз, ноль)" Margin="3" Click="Calibrate_Click" />
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="7"
+                           Text="После включения едет вверх до + концевика, затем вниз до - концевика, считает диапазон и записывает позицию 0."
+                           TextWrapping="Wrap"
+                           Margin="3" />
+                        </Grid>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+
+        <Border Grid.Row="4" BorderBrush="Gray" BorderThickness="1" Padding="4" Margin="0,8,0,0">
+            <TextBlock x:Name="StatusTextBlock" Text="Готово. Укажите Node ID и нажмите «Подключить»." TextTrimming="CharacterEllipsis" />
+        </Border>
+
+    </Grid>
+</Window>
