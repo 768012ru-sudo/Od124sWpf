@@ -138,7 +138,7 @@
                                             Data="M 4.2,2.5 A 5.5,5.5 0 1 0 9.8,2.5"/>
                                             <Line X1="7" Y1="1" X2="7" Y2="6.5" Stroke="#2E7D32" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
                                         </Canvas>
-                                        <TextBlock Text="Пуск" FontSize="11" HorizontalAlignment="Center"/>
+                                        <!--<TextBlock Text="Пуск" FontSize="11" HorizontalAlignment="Center"/>-->
                                     </StackPanel>
                                 </Button>
                                 <Button Style="{StaticResource RoundButtonStyle}" 
@@ -173,12 +173,12 @@
                                     Click="Stop_Click">
                                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                                         <!-- Векторный значок Стоп (красный квадрат) -->
-                                        <Rectangle Width="12" Height="12" 
+                                        <Rectangle Width="20" Height="20" 
                                         Fill="#C62828" 
                                         RadiusX="1.5" RadiusY="1.5"
                                         HorizontalAlignment="Center" 
                                         Margin="0,1,0,3"/>
-                                        <TextBlock Text="Стоп" FontSize="11" HorizontalAlignment="Center"/>
+                                        <!--<TextBlock Text="Стоп" FontSize="11" HorizontalAlignment="Center"/>-->
                                     </StackPanel>
                                 </Button>
 
