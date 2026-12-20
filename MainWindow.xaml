@@ -5,243 +5,261 @@
         MinHeight="600" MinWidth="950">
     <Grid Margin="8">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
+        <!-- TabControl растягивается на всю 0-ю строку -->
+        <TabControl Grid.Row="0" 
+                    HorizontalAlignment="Stretch" 
+                    VerticalAlignment="Stretch" 
+                    Margin="4,4,4,0">
 
-        <!-- Connection -->
-        <GroupBox Grid.Row="0" Header="Подключение (CAN-шина)" Padding="6" Margin="0,0,0,8">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="100" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="90" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="70" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="70" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
+            <TabItem Header="Установки">
+                <!-- Connection -->
+                <GroupBox Grid.Row="0" Header="Подключение (CAN-шина)" Padding="6" Margin="0,0,0,8">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="100" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="90" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="70" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="70" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
 
-                <TextBlock Grid.Row="0" Grid.Column="0" Text="COM-порт:" VerticalAlignment="Center" Margin="3" />
-                <ComboBox Grid.Row="0" Grid.Column="1" x:Name="PortComboBox" Margin="3" IsEditable="True" DropDownOpened="PortComboBox_DropDownOpened" />
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="COM-порт:" VerticalAlignment="Center" Margin="3" />
+                        <ComboBox Grid.Row="0" Grid.Column="1" x:Name="PortComboBox" Margin="3" IsEditable="True" DropDownOpened="PortComboBox_DropDownOpened" />
 
-                <TextBlock Grid.Row="0" Grid.Column="2" Text="CAN baud:" VerticalAlignment="Center" Margin="3" />
-                <ComboBox Grid.Row="0" Grid.Column="3" x:Name="CanBaudComboBox" Margin="3" SelectedIndex="2">
-                    <ComboBoxItem Content="1M" />
-                    <ComboBoxItem Content="800k" />
-                    <ComboBoxItem Content="500k" />
-                    <ComboBoxItem Content="400k" />
-                    <ComboBoxItem Content="250k" />
-                    <ComboBoxItem Content="200k" />
-                    <ComboBoxItem Content="125k" />
-                    <ComboBoxItem Content="100k" />
-                    <ComboBoxItem Content="50k" />
-                    <ComboBoxItem Content="20k" />
-                    <ComboBoxItem Content="10k" />
-                    <ComboBoxItem Content="5k" />
-                </ComboBox>
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="CAN baud:" VerticalAlignment="Center" Margin="3" />
+                        <ComboBox Grid.Row="0" Grid.Column="3" x:Name="CanBaudComboBox" Margin="3" SelectedIndex="2">
+                            <ComboBoxItem Content="1M" />
+                            <ComboBoxItem Content="800k" />
+                            <ComboBoxItem Content="500k" />
+                            <ComboBoxItem Content="400k" />
+                            <ComboBoxItem Content="250k" />
+                            <ComboBoxItem Content="200k" />
+                            <ComboBoxItem Content="125k" />
+                            <ComboBoxItem Content="100k" />
+                            <ComboBoxItem Content="50k" />
+                            <ComboBoxItem Content="20k" />
+                            <ComboBoxItem Content="10k" />
+                            <ComboBoxItem Content="5k" />
+                        </ComboBox>
 
-                <TextBlock Grid.Row="0" Grid.Column="4" Text="Мотор 1 Node ID:" VerticalAlignment="Center" Margin="3" />
-                <TextBox Grid.Row="0" Grid.Column="5" x:Name="NodeId1TextBox" Text="1" Margin="3" />
+                        <TextBlock Grid.Row="0" Grid.Column="4" Text="Мотор 1 Node ID:" VerticalAlignment="Center" Margin="3" />
+                        <TextBox Grid.Row="0" Grid.Column="5" x:Name="NodeId1TextBox" Text="1" Margin="3" />
 
-                <TextBlock Grid.Row="0" Grid.Column="6" Text="Мотор 2 Node ID:" VerticalAlignment="Center" Margin="3" />
-                <TextBox Grid.Row="0" Grid.Column="7" x:Name="NodeId2TextBox" Text="2" Margin="3" />
+                        <TextBlock Grid.Row="0" Grid.Column="6" Text="Мотор 2 Node ID:" VerticalAlignment="Center" Margin="3" />
+                        <TextBox Grid.Row="0" Grid.Column="7" x:Name="NodeId2TextBox" Text="2" Margin="3" />
 
-                <TextBlock Grid.Row="1" Grid.Column="0" Text="Режим:" VerticalAlignment="Center" Margin="3" />
-                <TextBlock Grid.Row="1" Grid.Column="1" Text="2 мотора синхронно" VerticalAlignment="Center" Margin="3" FontWeight="Bold" />
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Режим:" VerticalAlignment="Center" Margin="3" />
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="2 мотора синхронно" VerticalAlignment="Center" Margin="3" FontWeight="Bold" />
 
-                <TextBlock Grid.Row="1" Grid.Column="2" Text="Скорость:" VerticalAlignment="Center" Margin="3" />
-                <TextBox Grid.Row="1" Grid.Column="3" x:Name="SpeedTextBox" Text="500" Margin="3" />
+                        <TextBlock Grid.Row="1" Grid.Column="2" Text="Скорость:" VerticalAlignment="Center" Margin="3" />
+                        <TextBox Grid.Row="1" Grid.Column="3" x:Name="SpeedTextBox" Text="500" Margin="3" />
 
-                <TextBlock Grid.Row="1" Grid.Column="4" Text="Лог (JSONL):" VerticalAlignment="Center" Margin="3" />
-                <TextBox Grid.Row="1" Grid.Column="5" Grid.ColumnSpan="2" x:Name="LogPathTextBox" Text="od124s_log.jsonl" Margin="3" />
+                        <TextBlock Grid.Row="1" Grid.Column="4" Text="Лог (JSONL):" VerticalAlignment="Center" Margin="3" />
+                        <TextBox Grid.Row="1" Grid.Column="5" Grid.ColumnSpan="2" x:Name="LogPathTextBox" Text="od124s_log.jsonl" Margin="3" />
 
-                <TextBlock Grid.Row="1" Grid.Column="7" Text="Интервал, с:" VerticalAlignment="Center" Margin="3" />
-                <TextBox Grid.Row="1" Grid.Column="8" x:Name="LogIntervalTextBox" Text="0.5" Margin="3" HorizontalAlignment="Left" Width="70" />
+                        <TextBlock Grid.Row="1" Grid.Column="7" Text="Интервал, с:" VerticalAlignment="Center" Margin="3" />
+                        <TextBox Grid.Row="1" Grid.Column="8" x:Name="LogIntervalTextBox" Text="0.5" Margin="3" HorizontalAlignment="Left" Width="70" />
 
-                <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="9" Orientation="Horizontal" Margin="3">
-                    <Button x:Name="ConnectButton" Content="Подключить шину" Width="130" Margin="3" Click="Connect_Click" />
-                    <Button Content="Отключить" Width="100" Margin="3" Click="Disconnect_Click" />
-                    <Button Content="Проверить концевики" Width="150" Margin="3" Click="CheckLimits_Click" />
-                </StackPanel>
-            </Grid>
-        </GroupBox>
+                        <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="9" Orientation="Horizontal" Margin="3">
+                            <Button x:Name="ConnectButton" Content="Подключить шину" Width="130" Margin="3" Click="Connect_Click" />
+                            <Button Content="Отключить" Width="100" Margin="3" Click="Disconnect_Click" />
+                            <Button Content="Проверить концевики" Width="150" Margin="3" Click="CheckLimits_Click" />
+                        </StackPanel>
+                    </Grid>
+                </GroupBox>
+            </TabItem>
 
-        <!-- Calibration -->
-        <GroupBox Grid.Row="1" Header="Определение положения концевых датчиков / диапазона" Padding="6" Margin="0,0,0,8">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="80" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="70" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="70" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
 
-                <TextBlock Grid.Row="0" Grid.Column="0" Text="Скорость поиска:" VerticalAlignment="Center" Margin="3" />
-                <TextBox Grid.Row="0" Grid.Column="1" x:Name="HomingSpeedTextBox" Text="200" Margin="3" />
-
-                <TextBlock Grid.Row="0" Grid.Column="2" Text="Таймаут, с:" VerticalAlignment="Center" Margin="3" />
-                <TextBox Grid.Row="0" Grid.Column="3" x:Name="HomingTimeoutTextBox" Text="60" Margin="3" />
-
-                <TextBlock Grid.Row="0" Grid.Column="4" Text="Отступ," VerticalAlignment="Center" Margin="3" />
-                <TextBox Grid.Row="0" Grid.Column="5" x:Name="MarginTextBox" Text="0" Margin="3" />
-
-                <Button Grid.Row="0" Grid.Column="6" Content="Определить диапазон (вверх→вниз, ноль)" Margin="3" Click="Calibrate_Click" />
-
-                <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="7"
-                           Text="Концевики читаются только у мотора 1. Включённые моторы едут синхронно: вверх до + M1, затем вниз до - M1, диапазон по M1, ноль — включённым."
-                           Margin="3" />
-            </Grid>
-        </GroupBox>
-
-        <!-- Cycle -->
-        <GroupBox Grid.Row="2" Header="Автоцикл (Profile Position): вверх-вниз по позициям" Padding="6" Margin="0,0,0,8">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="90" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="90" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="80" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
-
-                <TextBlock Grid.Row="0" Grid.Column="0" Text="Нижняя позиция:" VerticalAlignment="Center" Margin="3" />
-                <TextBox Grid.Row="0" Grid.Column="1" x:Name="LowerTextBox" Text="0" Margin="3" />
-
-                <TextBlock Grid.Row="0" Grid.Column="2" Text="Верхняя позиция:" VerticalAlignment="Center" Margin="3" />
-                <TextBox Grid.Row="0" Grid.Column="3" x:Name="UpperTextBox" Text="10000" Margin="3" />
-
-                <TextBlock Grid.Row="0" Grid.Column="4" Text="Скорость:" VerticalAlignment="Center" Margin="3" />
-                <TextBox Grid.Row="0" Grid.Column="5" x:Name="CycleSpeedTextBox" Text="500" Margin="3" />
-
-                <Button Grid.Row="0" Grid.Column="6" Content="Автоцикл ▲▼ (бесконечно)" Margin="3" Click="Cycle_Click" />
-
-                <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="7" x:Name="RangeTextBlock"
-                           Text="Доступный диапазон: не определен (концевики M1)" Margin="3" />
-            </Grid>
-        </GroupBox>
-
-        <!-- Telemetry + controls -->
-        <Grid Grid.Row="3">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-
-            <GroupBox Grid.Row="0" Header="Телеметрия / Концевые датчики (концевики только M1)" Padding="6">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="180" />
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="140" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
+            <TabItem Header="Управление">
+                <Grid Background="#FFE5E5E5">
                     <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
+                    <!-- Calibration -->
+                    <GroupBox Grid.Row="0" Header="Определение положения концевых датчиков / диапазона" Padding="6" Margin="0,0,0,8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="80" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="70" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="70" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
 
-                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Положение M1/M2:" Margin="3" />
-                    <TextBlock Grid.Row="0" Grid.Column="1" x:Name="PositionTextBlock" Text="—" FontWeight="Bold" Margin="3" />
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Скорость поиска:" VerticalAlignment="Center" Margin="3" />
+                            <TextBox Grid.Row="0" Grid.Column="1" x:Name="HomingSpeedTextBox" Text="200" Margin="3" />
 
-                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Ток/момент M1/M2:" Margin="3" />
-                    <TextBlock Grid.Row="1" Grid.Column="1" x:Name="CurrentTextBlock" Text="—" FontWeight="Bold" Margin="3" />
+                            <TextBlock Grid.Row="0" Grid.Column="2" Text="Таймаут, с:" VerticalAlignment="Center" Margin="3" />
+                            <TextBox Grid.Row="0" Grid.Column="3" x:Name="HomingTimeoutTextBox" Text="60" Margin="3" />
 
-                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Statusword M1/M2:" Margin="3" />
-                    <TextBlock Grid.Row="2" Grid.Column="1" x:Name="StatuswordTextBlock" Text="—" Margin="3" />
+                            <TextBlock Grid.Row="0" Grid.Column="4" Text="Отступ," VerticalAlignment="Center" Margin="3" />
+                            <TextBox Grid.Row="0" Grid.Column="5" x:Name="MarginTextBox" Text="0" Margin="3" />
 
-                    <TextBlock Grid.Row="0" Grid.Column="2" Text="Концевик '-' (M1):" Margin="3" />
-                    <TextBlock Grid.Row="0" Grid.Column="3" x:Name="NegLimitTextBlock" Text="—" FontWeight="Bold" Margin="3" />
+                            <Button Grid.Row="0" Grid.Column="6" Content="Определить диапазон (вверх→вниз, ноль)" Margin="3" Click="Calibrate_Click" />
 
-                    <TextBlock Grid.Row="1" Grid.Column="2" Text="Концевик '+' (M1):" Margin="3" />
-                    <TextBlock Grid.Row="1" Grid.Column="3" x:Name="PosLimitTextBlock" Text="—" FontWeight="Bold" Margin="3" />
+                            <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="7"
+                        Text="Концевики читаются только у мотора 1. Включённые моторы едут синхронно: вверх до + M1, затем вниз до - M1, диапазон по M1, ноль — включённым."
+                        Margin="3" />
+                        </Grid>
+                    </GroupBox>
 
-                    <TextBlock Grid.Row="2" Grid.Column="2" Text="DI raw 0x60FD (M1):" Margin="3" />
-                    <TextBlock Grid.Row="2" Grid.Column="3" x:Name="DiRawTextBlock" Text="—" Margin="3" />
+                    <!-- Cycle -->
+                    <GroupBox Grid.Row="1" Header="Автоцикл (Profile Position): вверх-вниз по позициям" Padding="6" Margin="0,0,0,8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="90" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="90" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="80" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
 
-                    <!-- Ток graphically: 0..5 A, снизу зелёный -> жёлтый -> красный -->
-                    <StackPanel Grid.Row="0" Grid.RowSpan="3" Grid.Column="4"
-                                Orientation="Horizontal" VerticalAlignment="Center"
-                                HorizontalAlignment="Center" Margin="12,3,3,3">
-                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                            <TextBlock Text="M1" FontSize="11" HorizontalAlignment="Center" />
-                            <Grid Width="28" Height="120" Margin="2">
-                                <Border Background="#FFE8E8E8" BorderBrush="Gray" BorderThickness="1" CornerRadius="2" />
-                                <Border Margin="1" CornerRadius="1">
-                                    <Border.Background>
-                                        <LinearGradientBrush StartPoint="0,1" EndPoint="0,0">
-                                            <GradientStop Color="#FF4CAF50" Offset="0" />
-                                            <GradientStop Color="#FFFFEB3B" Offset="0.5" />
-                                            <GradientStop Color="#FFF44336" Offset="1" />
-                                        </LinearGradientBrush>
-                                    </Border.Background>
-                                </Border>
-                                <Border x:Name="CurrentMask1" Margin="1" Height="118" VerticalAlignment="Top"
-                                        Background="#FFEEEEEE" CornerRadius="1" IsHitTestVisible="False" />
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Нижняя позиция:" VerticalAlignment="Center" Margin="3" />
+                            <TextBox Grid.Row="0" Grid.Column="1" x:Name="LowerTextBox" Text="0" Margin="3" />
+
+                            <TextBlock Grid.Row="0" Grid.Column="2" Text="Верхняя позиция:" VerticalAlignment="Center" Margin="3" />
+                            <TextBox Grid.Row="0" Grid.Column="3" x:Name="UpperTextBox" Text="10000" Margin="3" />
+
+                            <TextBlock Grid.Row="0" Grid.Column="4" Text="Скорость:" VerticalAlignment="Center" Margin="3" />
+                            <TextBox Grid.Row="0" Grid.Column="5" x:Name="CycleSpeedTextBox" Text="500" Margin="3" />
+
+                            <Button Grid.Row="0" Grid.Column="6" Content="Автоцикл ▲▼ (бесконечно)" Margin="3" Click="Cycle_Click" />
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="7" x:Name="RangeTextBlock"
+                   Text="Доступный диапазон: не определен (концевики M1)" Margin="3" />
+                        </Grid>
+                    </GroupBox>
+
+                    <!-- Telemetry + controls -->
+                    <Grid Grid.Row="2">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <GroupBox Grid.Row="0" Header="Телеметрия / Концевые датчики (концевики только M1)" Padding="6">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="180" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="140" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Положение M1/M2:" Margin="3" />
+                                <TextBlock Grid.Row="0" Grid.Column="1" x:Name="PositionTextBlock" Text="—" FontWeight="Bold" Margin="3" />
+
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Ток/момент M1/M2:" Margin="3" />
+                                <TextBlock Grid.Row="1" Grid.Column="1" x:Name="CurrentTextBlock" Text="—" FontWeight="Bold" Margin="3" />
+
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Statusword M1/M2:" Margin="3" />
+                                <TextBlock Grid.Row="2" Grid.Column="1" x:Name="StatuswordTextBlock" Text="—" Margin="3" />
+
+                                <TextBlock Grid.Row="0" Grid.Column="2" Text="Концевик '-' (M1):" Margin="3" />
+                                <TextBlock Grid.Row="0" Grid.Column="3" x:Name="NegLimitTextBlock" Text="—" FontWeight="Bold" Margin="3" />
+
+                                <TextBlock Grid.Row="1" Grid.Column="2" Text="Концевик '+' (M1):" Margin="3" />
+                                <TextBlock Grid.Row="1" Grid.Column="3" x:Name="PosLimitTextBlock" Text="—" FontWeight="Bold" Margin="3" />
+
+                                <TextBlock Grid.Row="2" Grid.Column="2" Text="DI raw 0x60FD (M1):" Margin="3" />
+                                <TextBlock Grid.Row="2" Grid.Column="3" x:Name="DiRawTextBlock" Text="—" Margin="3" />
+
+                                <!-- Ток graphically: 0..5 A, снизу зелёный -> жёлтый -> красный -->
+                                <StackPanel Grid.Row="0" Grid.RowSpan="3" Grid.Column="4"
+                        Orientation="Horizontal" VerticalAlignment="Center"
+                        HorizontalAlignment="Center" Margin="12,3,3,3">
+                                    <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                        <TextBlock Text="M1" FontSize="11" HorizontalAlignment="Center" />
+                                        <Grid Width="28" Height="120" Margin="2">
+                                            <Border Background="#FFE8E8E8" BorderBrush="Gray" BorderThickness="1" CornerRadius="2" />
+                                            <Border Margin="1" CornerRadius="1">
+                                                <Border.Background>
+                                                    <LinearGradientBrush StartPoint="0,1" EndPoint="0,0">
+                                                        <GradientStop Color="#FF4CAF50" Offset="0" />
+                                                        <GradientStop Color="#FFFFEB3B" Offset="0.5" />
+                                                        <GradientStop Color="#FFF44336" Offset="1" />
+                                                    </LinearGradientBrush>
+                                                </Border.Background>
+                                            </Border>
+                                            <Border x:Name="CurrentMask1" Margin="1" Height="118" VerticalAlignment="Top"
+                                Background="#FFEEEEEE" CornerRadius="1" IsHitTestVisible="False" />
+                                        </Grid>
+                                        <TextBlock x:Name="CurrentAmp1TextBlock" Text="— А" FontSize="10" HorizontalAlignment="Center" />
+                                    </StackPanel>
+
+                                    <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                        <TextBlock Text="M2" FontSize="11" HorizontalAlignment="Center" />
+                                        <Grid Width="28" Height="120" Margin="2">
+                                            <Border Background="#FFE8E8E8" BorderBrush="Gray" BorderThickness="1" CornerRadius="2" />
+                                            <Border Margin="1" CornerRadius="1">
+                                                <Border.Background>
+                                                    <LinearGradientBrush StartPoint="0,1" EndPoint="0,0">
+                                                        <GradientStop Color="#FF4CAF50" Offset="0" />
+                                                        <GradientStop Color="#FFFFEB3B" Offset="0.5" />
+                                                        <GradientStop Color="#FFF44336" Offset="1" />
+                                                    </LinearGradientBrush>
+                                                </Border.Background>
+                                            </Border>
+                                            <Border x:Name="CurrentMask2" Margin="1" Height="118" VerticalAlignment="Top"
+                                Background="#FFEEEEEE" CornerRadius="1" IsHitTestVisible="False" />
+                                        </Grid>
+                                        <TextBlock x:Name="CurrentAmp2TextBlock" Text="— А" FontSize="10" HorizontalAlignment="Center" />
+                                    </StackPanel>
+                                </StackPanel>
                             </Grid>
-                            <TextBlock x:Name="CurrentAmp1TextBlock" Text="— А" FontSize="10" HorizontalAlignment="Center" />
-                        </StackPanel>
+                        </GroupBox>
 
-                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                            <TextBlock Text="M2" FontSize="11" HorizontalAlignment="Center" />
-                            <Grid Width="28" Height="120" Margin="2">
-                                <Border Background="#FFE8E8E8" BorderBrush="Gray" BorderThickness="1" CornerRadius="2" />
-                                <Border Margin="1" CornerRadius="1">
-                                    <Border.Background>
-                                        <LinearGradientBrush StartPoint="0,1" EndPoint="0,0">
-                                            <GradientStop Color="#FF4CAF50" Offset="0" />
-                                            <GradientStop Color="#FFFFEB3B" Offset="0.5" />
-                                            <GradientStop Color="#FFF44336" Offset="1" />
-                                        </LinearGradientBrush>
-                                    </Border.Background>
-                                </Border>
-                                <Border x:Name="CurrentMask2" Margin="1" Height="118" VerticalAlignment="Top"
-                                        Background="#FFEEEEEE" CornerRadius="1" IsHitTestVisible="False" />
-                            </Grid>
-                            <TextBlock x:Name="CurrentAmp2TextBlock" Text="— А" FontSize="10" HorizontalAlignment="Center" />
-                        </StackPanel>
-                    </StackPanel>
+                        <GroupBox Grid.Row="1" Header="Управление (команды — только включённым моторам)" Padding="6" Margin="0,8,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <Button x:Name="StartMotor1Button" Content="Пуск M1" Width="110" Margin="3" Click="StartMotor1_Click" />
+                                <Button x:Name="StartMotor2Button" Content="Пуск M2" Width="110" Margin="3" Click="StartMotor2_Click" />
+                                <Button Content="Вперед" Width="100" Margin="3" Click="Forward_Click" />
+                                <Button Content="Назад" Width="100" Margin="3" Click="Backward_Click" />
+                                <Button Content="Стоп" Width="100" Margin="3" Click="Stop_Click" />
+                            </StackPanel>
+                        </GroupBox>
+                    </Grid>
                 </Grid>
-            </GroupBox>
 
-            <GroupBox Grid.Row="1" Header="Управление (команды — только включённым моторам)" Padding="6" Margin="0,8,0,0">
-                <StackPanel Orientation="Horizontal">
-                    <Button x:Name="StartMotor1Button" Content="Пуск M1" Width="110" Margin="3" Click="StartMotor1_Click" />
-                    <Button x:Name="StartMotor2Button" Content="Пуск M2" Width="110" Margin="3" Click="StartMotor2_Click" />
-                    <Button Content="Вперед" Width="100" Margin="3" Click="Forward_Click" />
-                    <Button Content="Назад" Width="100" Margin="3" Click="Backward_Click" />
-                    <Button Content="Стоп" Width="100" Margin="3" Click="Stop_Click" />
-                </StackPanel>
-            </GroupBox>
-        </Grid>
 
-        <Border Grid.Row="4" BorderBrush="Gray" BorderThickness="1" Padding="4" Margin="0,8,0,0">
+            </TabItem>
+
+        </TabControl>
+
+        <Border Grid.Row="1" BorderBrush="Gray" BorderThickness="1" Padding="4" Margin="0,8,0,0">
             <TextBlock x:Name="StatusTextBlock" Text="Готово. Укажите Node ID моторов и нажмите «Подключить шину»." TextTrimming="CharacterEllipsis" />
         </Border>
     </Grid>
