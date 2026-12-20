@@ -8,7 +8,7 @@
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
-        <!-- TabControl растягивается на всю 0-ю строку -->
+
         <TabControl Grid.Row="0" 
                     HorizontalAlignment="Stretch" 
                     VerticalAlignment="Stretch" 
@@ -156,8 +156,21 @@
                         </Grid>
                     </GroupBox>
 
+
+                </Grid>
+
+
+            </TabItem>
+            <TabItem Header="Телеметрия">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="94*"/>
+                        <ColumnDefinition Width="10*"/>
+                        <ColumnDefinition Width="25*"/>
+                        <ColumnDefinition Width="861*"/>
+                    </Grid.ColumnDefinitions>
                     <!-- Telemetry + controls -->
-                    <Grid Grid.Row="2">
+                    <Grid Grid.ColumnSpan="4">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="*" />
                             <RowDefinition Height="Auto" />
@@ -199,8 +212,8 @@
 
                                 <!-- Ток graphically: 0..5 A, снизу зелёный -> жёлтый -> красный -->
                                 <StackPanel Grid.Row="0" Grid.RowSpan="3" Grid.Column="4"
-                        Orientation="Horizontal" VerticalAlignment="Center"
-                        HorizontalAlignment="Center" Margin="12,3,3,3">
+    Orientation="Horizontal" VerticalAlignment="Center"
+    HorizontalAlignment="Center" Margin="12,3,3,3">
                                     <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
                                         <TextBlock Text="M1" FontSize="11" HorizontalAlignment="Center" />
                                         <Grid Width="28" Height="120" Margin="2">
@@ -215,7 +228,7 @@
                                                 </Border.Background>
                                             </Border>
                                             <Border x:Name="CurrentMask1" Margin="1" Height="118" VerticalAlignment="Top"
-                                Background="#FFEEEEEE" CornerRadius="1" IsHitTestVisible="False" />
+            Background="#FFEEEEEE" CornerRadius="1" IsHitTestVisible="False" />
                                         </Grid>
                                         <TextBlock x:Name="CurrentAmp1TextBlock" Text="— А" FontSize="10" HorizontalAlignment="Center" />
                                     </StackPanel>
@@ -234,7 +247,7 @@
                                                 </Border.Background>
                                             </Border>
                                             <Border x:Name="CurrentMask2" Margin="1" Height="118" VerticalAlignment="Top"
-                                Background="#FFEEEEEE" CornerRadius="1" IsHitTestVisible="False" />
+            Background="#FFEEEEEE" CornerRadius="1" IsHitTestVisible="False" />
                                         </Grid>
                                         <TextBlock x:Name="CurrentAmp2TextBlock" Text="— А" FontSize="10" HorizontalAlignment="Center" />
                                     </StackPanel>
@@ -253,8 +266,6 @@
                         </GroupBox>
                     </Grid>
                 </Grid>
-
-
             </TabItem>
 
         </TabControl>
