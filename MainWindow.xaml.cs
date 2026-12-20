@@ -13,18 +13,34 @@ namespace Od124sWpf
         private readonly MotorController _controller;
         private readonly Brush _defaultConnectBackground;
         private readonly Brush _defaultConnectForeground;
+        private readonly Brush _defaultStart1Background;
+        private readonly Brush _defaultStart1Foreground;
+        private readonly Brush _defaultStart2Background;
+        private readonly Brush _defaultStart2Foreground;
+
+        // Токовый столбец: 0..5 А. Считаем, что привод отдаёт 0x6078/0x6077 в мА.
+        private const double CurrentMaxAmps = 5.0;
+        private const double CurrentRawPerAmp = 1000.0;
+        private const double CurrentBarFillHeight = 118.0;
 
         public MainWindow()
         {
             InitializeComponent();
+
             _defaultConnectBackground = ConnectButton.Background;
             _defaultConnectForeground = ConnectButton.Foreground;
+            _defaultStart1Background = StartMotor1Button.Background;
+            _defaultStart1Foreground = StartMotor1Button.Foreground;
+            _defaultStart2Background = StartMotor2Button.Background;
+            _defaultStart2Foreground = StartMotor2Button.Foreground;
+
             _controller = new MotorController();
             _controller.Status += OnStatus;
             _controller.Error += OnError;
             _controller.Telemetry += OnTelemetry;
             _controller.Calibration += OnCalibration;
             _controller.ConnectionChanged += OnConnectionChanged;
+            _controller.MotorEnabledChanged += OnMotorEnabledChanged;
             Closing += MainWindow_Closing;
             RefreshPorts();
         }
@@ -38,20 +54,54 @@ namespace Od124sWpf
         private void OnStatus(string text) { Ui(() => StatusTextBlock.Text = text); }
         private void OnError(string text) { Ui(() => StatusTextBlock.Text = "Ошибка: " + text); }
 
+        private static string FmtInt(int? v) { return v.HasValue ? v.Value.ToString(CultureInfo.InvariantCulture) : "—"; }
+        private static string FmtLimit(LimitState l, bool positive)
+        {
+            if (l == null) return "—";
+            bool hit = positive ? l.Positive : l.Negative;
+            return hit ? "СРАБОТАН" : "не сработан";
+        }
+        private static string FmtRaw(LimitState l)
+        {
+            if (l == null) return "—";
+            return string.Format("0x{0:X8} ({0})", l.Raw);
+        }
+
+        private static double CurrentToAmps(int? raw)
+        {
+            if (!raw.HasValue) return 0.0;
+            double amps = Math.Max(0.0, raw.Value / CurrentRawPerAmp);
+            return Math.Min(CurrentMaxAmps, amps);
+        }
+
+        private static void UpdateCurrentBar(Border mask, TextBlock label, int? raw)
+        {
+            double amps = CurrentToAmps(raw);
+            // Маска сверху закрывает незаполненную часть шкалы.
+            mask.Height = CurrentBarFillHeight * (1.0 - amps / CurrentMaxAmps);
+            label.Text = raw.HasValue
+                ? amps.ToString("0.00", CultureInfo.InvariantCulture) + " А"
+                : "— А";
+        }
+
         private void OnTelemetry(TelemetryInfo t)
         {
             Ui(() =>
             {
-                if (t.Position.HasValue) PositionTextBlock.Text = t.Position.Value.ToString(CultureInfo.InvariantCulture);
-                if (t.Current.HasValue)
-                    CurrentTextBlock.Text = string.Format("{0} ({1})", t.Current.Value, t.CurrentSource);
-                if (!string.IsNullOrEmpty(t.Statusword)) StatuswordTextBlock.Text = t.Statusword;
-                if (t.Limits != null)
-                {
-                    NegLimitTextBlock.Text = t.Limits.Negative ? "СРАБОТАН" : "не сработан";
-                    PosLimitTextBlock.Text = t.Limits.Positive ? "СРАБОТАН" : "не сработан";
-                    DiRawTextBlock.Text = string.Format("0x{0:X8} ({0})", t.Limits.Raw);
-                }
+                PositionTextBlock.Text = string.Format("{0} / {1}", FmtInt(t.Position1), FmtInt(t.Position2));
+                CurrentTextBlock.Text = string.Format("{0} ({1}) / {2} ({3})",
+                    FmtInt(t.Current1), t.CurrentSource1 ?? "?",
+                    FmtInt(t.Current2), t.CurrentSource2 ?? "?");
+                UpdateCurrentBar(CurrentMask1, CurrentAmp1TextBlock, t.Current1);
+                UpdateCurrentBar(CurrentMask2, CurrentAmp2TextBlock, t.Current2);
+                StatuswordTextBlock.Text = string.Format("{0} / {1}",
+                    string.IsNullOrEmpty(t.Statusword1) ? "—" : t.Statusword1,
+                    string.IsNullOrEmpty(t.Statusword2) ? "—" : t.Statusword2);
+
+                // Концевые датчики читаются только у мотора 1.
+                NegLimitTextBlock.Text = FmtLimit(t.Limits, false);
+                PosLimitTextBlock.Text = FmtLimit(t.Limits, true);
+                DiRawTextBlock.Text = FmtRaw(t.Limits);
             });
         }
 
@@ -60,11 +110,10 @@ namespace Od124sWpf
             Ui(() =>
             {
                 RangeTextBlock.Text = string.Format(
-                    "Доступный диапазон: {0} ед. | рабочие границы: {1} .. {2} (после нуля)",
+                    "Доступный диапазон (M1): {0} ед. | рабочие границы: {1} .. {2} (после нуля)",
                     c.Range, c.LowerTarget, c.UpperTarget);
                 LowerTextBox.Text = c.LowerTarget.ToString(CultureInfo.InvariantCulture);
                 UpperTextBox.Text = c.UpperTarget.ToString(CultureInfo.InvariantCulture);
-                PositionTextBlock.Text = c.LowerTarget.ToString(CultureInfo.InvariantCulture);
             });
         }
 
@@ -76,6 +125,19 @@ namespace Od124sWpf
                     ? new SolidColorBrush(Color.FromRgb(76, 175, 80))
                     : _defaultConnectBackground;
                 ConnectButton.Foreground = connected ? Brushes.White : _defaultConnectForeground;
+            });
+        }
+
+        private void OnMotorEnabledChanged(int motorId, bool enabled)
+        {
+            Ui(() =>
+            {
+                Button button = motorId == 1 ? StartMotor1Button : StartMotor2Button;
+                Brush defaultBg = motorId == 1 ? _defaultStart1Background : _defaultStart2Background;
+                Brush defaultFg = motorId == 1 ? _defaultStart1Foreground : _defaultStart2Foreground;
+
+                button.Background = enabled ? new SolidColorBrush(Color.FromRgb(76, 175, 80)) : defaultBg;
+                button.Foreground = enabled ? Brushes.White : defaultFg;
             });
         }
 
@@ -143,8 +205,9 @@ namespace Od124sWpf
 
         private void Connect_Click(object sender, RoutedEventArgs e)
         {
-            byte nodeId;
-            if (!byte.TryParse(NodeIdTextBox.Text.Trim(), out nodeId))
+            byte nodeId1;
+            byte nodeId2;
+            if (!byte.TryParse(NodeId1TextBox.Text.Trim(), out nodeId1) || !byte.TryParse(NodeId2TextBox.Text.Trim(), out nodeId2))
             {
                 MessageBox.Show("Node ID должен быть числом 0..127.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
@@ -160,7 +223,8 @@ namespace Od124sWpf
             _controller.SendCommand("connect", new ConnectConfig
             {
                 PortName = portName,
-                NodeId = nodeId,
+                NodeId1 = nodeId1,
+                NodeId2 = nodeId2,
                 CanBaud = GetCanBaud(),
                 LogPath = string.IsNullOrWhiteSpace(LogPathTextBox.Text) ? "od124s_log.jsonl" : LogPathTextBox.Text.Trim(),
                 LogInterval = Math.Max(0.1, ParseDouble(LogIntervalTextBox, 0.5))
@@ -169,8 +233,9 @@ namespace Od124sWpf
 
         private void Disconnect_Click(object sender, RoutedEventArgs e) { _controller.SendCommand("disconnect", null); }
         private void CheckLimits_Click(object sender, RoutedEventArgs e) { _controller.SendCommand("check_limits", null); }
-        private void Start_Click(object sender, RoutedEventArgs e) { _controller.SendCommand("start", null); }
-        private void Stop_Click(object sender, RoutedEventArgs e) { _controller.SendCommand("stop", null); }
+
+        private void StartMotor1_Click(object sender, RoutedEventArgs e) { _controller.SendCommand("start_motor", 1); }
+        private void StartMotor2_Click(object sender, RoutedEventArgs e) { _controller.SendCommand("start_motor", 2); }
 
         private void Forward_Click(object sender, RoutedEventArgs e)
         {
@@ -181,6 +246,8 @@ namespace Od124sWpf
         {
             _controller.SendCommand("backward", Math.Abs(ParseInt(SpeedTextBox, 500)));
         }
+
+        private void Stop_Click(object sender, RoutedEventArgs e) { _controller.SendCommand("stop", null); }
 
         private void Calibrate_Click(object sender, RoutedEventArgs e)
         {
