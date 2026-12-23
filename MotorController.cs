@@ -93,6 +93,7 @@ namespace Od124sWpf
         public event Action<CalibrationInfo> Calibration;
         public event Action<bool> ConnectionChanged;
         public event Action<int, bool> MotorEnabledChanged;
+        public event Action<CanLogEntry> CanPacket;
 
         public MotorController()
         {
@@ -117,6 +118,8 @@ namespace Od124sWpf
         private void EmitCalibration(CalibrationInfo c) { var h = Calibration; if (h != null) h(c); }
         private void EmitConnectionChanged(bool connected) { var h = ConnectionChanged; if (h != null) h(connected); }
         private void EmitMotorEnabledChanged(int id, bool enabled) { var h = MotorEnabledChanged; if (h != null) h(id, enabled); }
+
+        private void ForwardCanPacket(CanLogEntry entry) { var h = CanPacket; if (h != null) h(entry); }
 
         private Od124sMotor Motor(int id) { return id == 1 ? _motor1 : _motor2; }
         private bool IsEnabled(int id) { return id == 1 ? _enabled1 : _enabled2; }
@@ -219,6 +222,7 @@ namespace Od124sWpf
 
             SetCommand("connect_bus", 0);
             _can = new WaveshareCanA(cfg.PortName, 2_000_000);
+            _can.PacketLogged += ForwardCanPacket;
             _can.Configure(cfg.CanBaud, 0x00);
 
             // Только шина: NMT/опрос/команды не отправляются до нажатия «Пуск Mx».
@@ -251,7 +255,11 @@ namespace Od124sWpf
 
             foreach (int id in new[] { 1, 2 }) DisableMotor(id);
 
-            if (_can != null) { try { _can.Dispose(); } catch { } }
+            if (_can != null)
+            {
+                try { _can.PacketLogged -= ForwardCanPacket; } catch { }
+                try { _can.Dispose(); } catch { }
+            }
             _can = null;
             _motor1 = null;
             _motor2 = null;

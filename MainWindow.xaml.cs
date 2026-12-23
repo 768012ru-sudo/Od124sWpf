@@ -22,6 +22,9 @@ namespace Od124sWpf
         private const double CurrentMaxAmps = 5.0;
         private const double CurrentRawPerAmp = 1000.0;
         private const double CurrentBarFillHeight = 118.0;
+        private const int MaxCanLogLines = 1000;
+
+        private int _canPacketCount;
 
         public MainWindow()
         {
@@ -41,6 +44,7 @@ namespace Od124sWpf
             _controller.Calibration += OnCalibration;
             _controller.ConnectionChanged += OnConnectionChanged;
             _controller.MotorEnabledChanged += OnMotorEnabledChanged;
+            _controller.CanPacket += OnCanPacket;
             Closing += MainWindow_Closing;
             RefreshPorts();
         }
@@ -139,6 +143,38 @@ namespace Od124sWpf
                 button.Background = enabled ? new SolidColorBrush(Color.FromRgb(76, 175, 80)) : defaultBg;
                 button.Foreground = enabled ? Brushes.White : defaultFg;
             });
+        }
+
+        private void OnCanPacket(CanLogEntry entry)
+        {
+            Ui(() =>
+            {
+                CanLogTextBox.AppendText(entry.ToString() + Environment.NewLine);
+                _canPacketCount++;
+                CanLogCounterTextBlock.Text = "Пакетов: " + _canPacketCount.ToString(CultureInfo.InvariantCulture);
+
+                // Ограничиваем размер лога, чтобы окно не разрасталось.
+                int lines = CanLogTextBox.LineCount;
+                if (lines > MaxCanLogLines)
+                {
+                    int excessChars = CanLogTextBox.GetCharacterIndexFromLineIndex(lines - MaxCanLogLines);
+                    if (excessChars > 0)
+                    {
+                        CanLogTextBox.Select(0, excessChars);
+                        CanLogTextBox.SelectedText = "";
+                        CanLogTextBox.Select(CanLogTextBox.Text.Length, 0);
+                    }
+                }
+
+                CanLogTextBox.ScrollToEnd();
+            });
+        }
+
+        private void ClearCanLog_Click(object sender, RoutedEventArgs e)
+        {
+            CanLogTextBox.Clear();
+            _canPacketCount = 0;
+            CanLogCounterTextBlock.Text = "Пакетов: 0";
         }
 
         private static int ParseInt(TextBox box, int fallback)

@@ -12,7 +12,7 @@
         <TabControl Grid.Row="0" 
                     HorizontalAlignment="Stretch" 
                     VerticalAlignment="Stretch" 
-                    Margin="4,4,4,0">
+                    Margin="4,4,4,0" Background="#FFE5E5E5">
 
             <TabItem Header="Установки">
                 <!-- Connection -->
@@ -162,7 +162,7 @@
 
             </TabItem>
             <TabItem Header="Телеметрия">
-                <Grid>
+                <Grid Background="#FFE5E5E5">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="94*"/>
                         <ColumnDefinition Width="10*"/>
@@ -265,6 +265,24 @@
                             </StackPanel>
                         </GroupBox>
                     </Grid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="CAN log">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBox x:Name="CanLogTextBox" Grid.Row="0" IsReadOnly="True" AcceptsReturn="True"
+                         TextWrapping="NoWrap" FontFamily="Consolas" FontSize="11"
+                         VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                         Background="#FFF7F7F7" />
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,6,0,0">
+                        <Button Content="Очистить лог CAN" Width="150" Margin="3" Click="ClearCanLog_Click" />
+                        <TextBlock x:Name="CanLogCounterTextBlock" Text="Пакетов: 0" VerticalAlignment="Center" Margin="8,3,3,3" />
+                    </StackPanel>
                 </Grid>
             </TabItem>
 

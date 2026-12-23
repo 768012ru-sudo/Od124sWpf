@@ -28,10 +28,47 @@ namespace Od124sWpf
         public bool Remote { get; set; }
     }
 
+    public sealed class CanLogEntry
+    {
+        public DateTime Time { get; set; }
+        public string Direction { get; set; } // TX / RX
+        public uint Id { get; set; }
+        public byte[] Data { get; set; } = new byte[0];
+        public bool Extended { get; set; }
+        public bool Remote { get; set; }
+
+        public override string ToString()
+        {
+            string hex = Data == null ? "" : BitConverter.ToString(Data).Replace("-", " ");
+            string flags = (Extended ? " EXT" : "") + (Remote ? " RTR" : "");
+            return string.Format("{0:HH:mm:ss.fff} | {1,-2} | ID 0x{2:X3}{3} | {4}",
+                Time, Direction, Id, flags, hex);
+        }
+    }
+
     public sealed class WaveshareCanA : IDisposable
     {
         private readonly SerialPort _port;
         private readonly object _lock = new object();
+
+        public event Action<CanLogEntry> PacketLogged;
+
+        private void RaisePacketLogged(string direction, uint id, byte[] data, bool extended, bool remote)
+        {
+            var h = PacketLogged;
+            if (h != null)
+            {
+                h(new CanLogEntry
+                {
+                    Time = DateTime.Now,
+                    Direction = direction,
+                    Id = id,
+                    Data = data ?? new byte[0],
+                    Extended = extended,
+                    Remote = remote
+                });
+            }
+        }
 
         public WaveshareCanA(string portName, int serialBaud = 2_000_000)
         {
@@ -97,6 +134,7 @@ namespace Od124sWpf
             pkt[pkt.Length - 1] = 0x55;
 
             lock (_lock) _port.Write(pkt, 0, pkt.Length);
+            RaisePacketLogged("TX", canId, data, extended, remote);
         }
 
         public CanFrame RecvFrame(int timeoutMs = 200)
@@ -125,6 +163,7 @@ namespace Od124sWpf
 
                 var payload = new byte[dlc];
                 Buffer.BlockCopy(rest, idLen, payload, 0, dlc);
+                RaisePacketLogged("RX", id, payload, extended, remote);
                 return new CanFrame { Id = id, Data = payload, Extended = extended, Remote = remote };
             }
             return null;
